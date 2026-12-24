@@ -13,7 +13,7 @@ export const DEFAULTS = {
   ui: { lang: 'vi' },
   look: { lang: 'vi', brand: 'CUBE LIVE', idleTitle: 'TẶNG QUÀ', idleSub: 'ĐỂ LÊN KHỐI', skinTint: '#ffffff', legend: true, popup: true, queue: true, shadows: true, scale: 1 },
   sound: { sfx: 0.7, music: 0.35, musicFile: '' },
-  update: { repo: '', branch: 'main', auto: true }
+  update: { repo: 'koddrawer/cube-live-updates', branch: 'main', auto: true }
 };
 export const FRAME = { 2: '#ffb020', 3: '#ff2f7d', 4: '#7b61ff', 5: '#12d6b8', 6: '#ff7a1a', 7: '#ffd24a', top: '#ff4d6d' };
 export function merge(a, b) {

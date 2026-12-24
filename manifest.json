@@ -1,14 +1,15 @@
 {
  "app": "cubelive",
- "version": "1.3.0",
- "notes": "Thêm giao diện tiếng Anh / English interface",
+ "version": "1.4.0",
+ "notes": "Cập nhật nóng cho bản Android / Hot updates on Android",
  "repo": "koddrawer/cube-live-updates",
  "branch": "main",
  "minShell": "1.0.0",
+ "minAndroid": "1.4.0",
  "files": {
   "control.html": {
-   "sha256": "e9271c8510303f48ca017e3026b0528795c96ee39402f014d22a793c8e67d395",
-   "size": 9556
+   "sha256": "17c956d5a30d31f8c53776eb36f67d1e30b1d8a8d76bb27d5cf0b37397a1b5a9",
+   "size": 9521
   },
   "fonts/BarlowCondensed-ExtraBold.ttf": {
    "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260",
@@ -27,16 +28,16 @@
    "size": 2581
   },
   "js/control.js": {
-   "sha256": "071c848e720689282183222c7fd2faafee79ac83767e9687e78e871fef0c663f",
-   "size": 8109
+   "sha256": "e6719160c782866d8a4dd85ef1ce4420585f2ce44c0ff8f0a2f95c40690ebb4c",
+   "size": 8329
   },
   "js/cube.js": {
    "sha256": "5c84890ac7a7a004cfbad8e75fc726ac8474f2435c2560befdb4254bf18d06c1",
    "size": 7380
   },
   "js/defaults.js": {
-   "sha256": "ba5c3ddbb90074af28ff08554becf554035fd6391606fe5f42008e852609a661",
-   "size": 1604
+   "sha256": "5224e979680c153cccc425b767a824726b6b5f6058b8515e7d30d44610251338",
+   "size": 1631
   },
   "js/game.js": {
    "sha256": "70bea1a7343c7f1f8119e5d827124cd07c63dae58db653a12ad8178471136713",
@@ -47,12 +48,12 @@
    "size": 7903
   },
   "js/i18n.js": {
-   "sha256": "cde8b1c4800c94706856ba6661b6f3c89caeb5818d71eec1f6b7823135943ce4",
-   "size": 6372
+   "sha256": "aeb1bf1251771f15fc67b1abb0a081a34f5414e169ab954e8f36d2accc2dfde0",
+   "size": 6677
   },
   "js/mobile.js": {
-   "sha256": "e1a7ea1667f56979cd913eb60c60f288568d9a30e9af854ef4d15e68915914f0",
-   "size": 5122
+   "sha256": "9ea94804c33a92aac7688fe51f04ee45a5ca69eb8483c3169538bfea1af8be36",
+   "size": 5813
   },
   "js/scene.js": {
    "sha256": "40a19015367a9ced90f250fee690bd46ac02ae7c23b51c3c5f07af9c581b606a",
