@@ -1,0 +1,102 @@
+{
+ "app": "cubelive",
+ "version": "1.2.0",
+ "notes": "Tối ưu đồ họa, khối 7×7 nhẹ hơn nhiều",
+ "repo": "koddrawer/cube-live-updates",
+ "branch": "main",
+ "minShell": "1.0.0",
+ "files": {
+  "control.html": {
+   "sha256": "e477d56a50ebe1c69549d20e00c60ef372fbb7b4b60755e8e7874e11c9d8fbcf",
+   "size": 8808
+  },
+  "fonts/BarlowCondensed-ExtraBold.ttf": {
+   "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260",
+   "size": 110296
+  },
+  "fonts/BeVietnamPro-ExtraBold.ttf": {
+   "sha256": "44dbfa01553d227bec76ba6446c5618870a76a4a3297f41630dde859d0650d02",
+   "size": 139680
+  },
+  "game.html": {
+   "sha256": "74e0310f17e249f74858cf145ed3dfb3cd49c849075c588af52043d6ead1bc14",
+   "size": 2716
+  },
+  "js/audio.js": {
+   "sha256": "ae9904e7c7d08f9e0d9857c2b4ca46795bfaff8702f1ca026def150134d9cfeb",
+   "size": 2581
+  },
+  "js/control.js": {
+   "sha256": "1c33e6c3f93907996d49f1365e4e28c315ae30652253c91975ec8a4b16420683",
+   "size": 6700
+  },
+  "js/cube.js": {
+   "sha256": "5c84890ac7a7a004cfbad8e75fc726ac8474f2435c2560befdb4254bf18d06c1",
+   "size": 7380
+  },
+  "js/defaults.js": {
+   "sha256": "dca35f82c16c059cd3e89cb84200f656618753ba4b509c1055c2faaa9dd0c2df",
+   "size": 1570
+  },
+  "js/game.js": {
+   "sha256": "f138861cce1e3a40791b01cf96a7ec881b11cc72837e91ed333e83b459dccf3c",
+   "size": 20085
+  },
+  "js/hands.js": {
+   "sha256": "a60f1529c7c86fe4f90476928e9ac1099bef800e4cf95a62c74745584e5268f5",
+   "size": 7903
+  },
+  "js/mobile.js": {
+   "sha256": "0dcd4d40ac3e7ccdae23b1c72166d0fedcd8e7989a35ace3681345c40e16f9c2",
+   "size": 4900
+  },
+  "js/scene.js": {
+   "sha256": "932dbeba5aa37c465cb7282b075b5c86910b12c2616489d74700a115db2c0d4d",
+   "size": 16561
+  },
+  "js/tiktok-worker.js": {
+   "sha256": "66d8dff1f9f536f0e4e3718349e48b26336c45b35cd756f0a17e0e46e3b8a0b2",
+   "size": 1034953
+  },
+  "model/arms-lite.glb": {
+   "sha256": "d4367c1df9fc72590c9722b31b2104971467f3b680cbbff3994b9bf8a617cb11",
+   "size": 396820
+  },
+  "model/arms.glb": {
+   "sha256": "b7a6d0d3e3884324a6904421db5e5fd1495227b4e459693c444f1cc5d4309630",
+   "size": 4416712
+  },
+  "node/tiktok.js": {
+   "sha256": "a4b42436f06eb9da5ece51fc26ec1a72cef4767b023503cdd13d7a63decd9ed2",
+   "size": 6773
+  },
+  "vendor/environments/RoomEnvironment.js": {
+   "sha256": "e44bf6e0fcf425225219489c421210da35231931e3b829dfcf6f1d5851595389",
+   "size": 4980
+  },
+  "vendor/geometries/RoundedBoxGeometry.js": {
+   "sha256": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3",
+   "size": 6470
+  },
+  "vendor/loaders/GLTFLoader.js": {
+   "sha256": "717f702725ebd3b22b5af22f89695b6389b4e0d9c8b5c30ac2a1031f1ed4a671",
+   "size": 119952
+  },
+  "vendor/three.core.js": {
+   "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7",
+   "size": 1500994
+  },
+  "vendor/three.module.js": {
+   "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d",
+   "size": 675006
+  },
+  "vendor/utils/BufferGeometryUtils.js": {
+   "sha256": "fd5a27dce7880979e264b79395d35f123a86835a9ef5b90dc5b4db697abc40c6",
+   "size": 41512
+  },
+  "vendor/utils/SkeletonUtils.js": {
+   "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
+   "size": 11535
+  }
+ }
+}
