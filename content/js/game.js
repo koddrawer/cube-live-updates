@@ -52,7 +52,8 @@ function addPile(mesh) { pile.push(mesh); if (pile.length >= slots.length) { bur
 function burst() { const n = pile.length; for (const m of pile) flying.push({ m, v: V((Math.random() - 0.5) * 7, 4 + Math.random() * 5, 1 + Math.random() * 4), w: V(Math.random() * 9 - 4, Math.random() * 9 - 4, Math.random() * 9 - 4), t: 0 }); pile = []; if (n) { sfx.burst(); st.pop(V(0, 1.6, -0.6), 220); toast(T('🎉 ĐỦ {n} KHỐI — DỌN BÀN!', { n })); } }
 
 // ---------- queue ----------
-let paid = [], free = [], now = null, sess = {}, top = null; const cool = new Map(), likes = new Map(), icons = {}, images = new Map();
+let paid = [], free = [], joins = [], now = null, sess = {}, top = null; const waiting = () => free.length + joins.length;   // order of service: gifts, then comments and likes, then people who just walked in
+const cool = new Map(), seen = new Map(), likes = new Map(), icons = {}, images = new Map();
 const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>> 0, 7);
 function letter(name) { const c = document.createElement('canvas'), h = hash(name) % 360; c.width = c.height = 256; const g = c.getContext('2d'), k = g.createLinearGradient(0, 0, 256, 256); k.addColorStop(0, `hsl(${h} 75% 62%)`); k.addColorStop(1, `hsl(${(h + 50) % 360} 75% 38%)`); g.fillStyle = k; g.fillRect(0, 0, 256, 256); g.fillStyle = '#fff'; g.font = '800 150px "Be Vietnam Pro X"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(([...name.replace(/^@/, '')][0] || '?').toUpperCase(), 128, 138); return c; }
 async function picture(u) {
@@ -72,17 +73,24 @@ export function onLive(ev) {
     const t = tierOf(ev); if (ev.giftImage && t && t.gift && t.gift.trim().toLowerCase() === String(ev.giftName).trim().toLowerCase() && !icons[t.n]) { icons[t.n] = 1; api.image(ev.giftImage).then(s => { if (s) { icons[t.n] = s; legend(); } }).catch(() => {}); }
     if (!t) return; const c = Math.min(ev.repeat || 1, S.rules.maxPerCombo); enqueue(ev, t.n, c); popup(ev, t, c);
     const id = ev.uniqueId || ev.nickname; sess[id] = (sess[id] || 0) + (ev.coins || 0); if (!top || sess[id] > top.coins || top.id === id) { const isNew = !top || top.id !== id; top = { id, coins: sess[id] }; if (isNew) picture(ev).then(im => { if (top.id === id) setPed('top', trophy(7, im), id); }); }
+  } else if (ev.type === 'join') { greet(ev);
   } else if (ev.type === 'chat' && S.rules.freeMe) {
     const words = S.rules.meWords.split(',').map(x => x.trim().toLowerCase()).filter(Boolean), w = String(ev.comment || '').trim().toLowerCase().split(/[\s!.,]+/)[0]; if (words.includes(w)) giveFree(ev);
   } else if (ev.type === 'like' && S.rules.likesPerCube > 0) { const id = ev.uniqueId || ev.nickname, v = (likes.get(id) || 0) + ev.count; likes.set(id, v % S.rules.likesPerCube); if (v >= S.rules.likesPerCube) giveFree(ev, true); }
 }
-function giveFree(ev, noCool) { const id = ev.uniqueId || ev.nickname, t = S.tiers.find(x => x.n === 2); if (!t.on || free.length >= 40) return; if (!noCool) { if (Date.now() - (cool.get(id) || 0) < S.rules.meCooldown * 1000) return; cool.set(id, Date.now()); } enqueue(ev, 2, 1, true); }
+function greet(ev) { // one 2×2 per visitor; in a rush the newest arrivals are kept, they are the ones still watching
+  const id = ev.uniqueId || ev.nickname, r = S.rules, t = Date.now(); if (!id || !r.freeJoin || !S.tiers.find(x => x.n === 2).on) return; const last = seen.get(id); seen.delete(id); seen.set(id, last || t);
+  if (last && t - last < r.joinEvery * 60000) return; seen.set(id, t); if (seen.size > 4000) seen.delete(seen.keys().next().value);
+  if (now?.u.uniqueId === id || [paid, free, joins].some(q => q.some(x => x.u.uniqueId === id))) return;
+  joins.push({ u: { uniqueId: id, nickname: ev.nickname, avatar: ev.avatar }, n: 2, left: 1, free: true, join: true }); while (joins.length > r.joinWait) joins.shift(); hud();
+}
+function giveFree(ev, noCool) { const id = ev.uniqueId || ev.nickname, t = S.tiers.find(x => x.n === 2); if (!t.on || free.length >= 40) return; if (!noCool) { if (Date.now() - (cool.get(id) || 0) < S.rules.meCooldown * 1000) return; cool.set(id, Date.now()); } joins = joins.filter(x => x.u.uniqueId !== id); enqueue(ev, 2, 1, true); }
 const total = () => paid.reduce((s, x) => s + x.left, 0);
 
 // ---------- HUD ----------
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function hud() { const n = total(); $('queue').hidden = !S.look.queue || !(n || free.length); $('queue').innerHTML = `${T('Hàng chờ')} <b>${n}</b>${free.length ? ` <i>+${free.length} ${T('miễn phí')}</i>` : ''}`; api.report({ queue: n, free: free.length, pile: pile.length, now: now ? `${now.n}×${now.n} @${now.u.uniqueId}` : 'chờ', best: store.best, done: store.done }); }
-function legend() { $('legend').hidden = !S.look.legend; $('legend').innerHTML = S.tiers.filter(t => t.on && (t.coins > 0 || S.rules.freeMe)).map(t => `<div style="--c:${FRAME[t.n]}">${typeof icons[t.n] === 'string' ? `<img src="${icons[t.n]}">` : `<span>${esc(t.icon)}</span>`}<b>${t.n}×${t.n}</b>${t.coins ? '' : '<em>“me”</em>'}</div>`).join(''); }
+function hud() { const n = total(); $('queue').hidden = !S.look.queue || !(n || waiting()); $('queue').innerHTML = `${T('Hàng chờ')} <b>${n}</b>${waiting() ? ` <i>+${waiting()} ${T('miễn phí')}</i>` : ''}`; api.report({ queue: n, free: waiting(), pile: pile.length, now: now ? `${now.n}×${now.n} @${now.u.uniqueId}` : 'chờ', best: store.best, done: store.done }); }
+function legend() { $('legend').hidden = !S.look.legend; $('legend').innerHTML = S.tiers.filter(t => t.on && (t.coins > 0 || S.rules.freeMe || S.rules.freeJoin)).map(t => `<div style="--c:${FRAME[t.n]}">${typeof icons[t.n] === 'string' ? `<img src="${icons[t.n]}">` : `<span>${esc(t.icon)}</span>`}<b>${t.n}×${t.n}</b>${t.coins ? '' : `<em>${S.rules.freeJoin ? T('vào xem') : '“me”'}</em>`}</div>`).join(''); }
 function popup(ev, t, c) { if (!S.look.popup) return; const d = document.createElement('div'); d.className = 'pop'; d.style.setProperty('--c', FRAME[t.n]); d.innerHTML = `<span>${typeof icons[t.n] === 'string' ? `<img src="${icons[t.n]}">` : esc(t.icon)}</span><div><b>${t.n}×${t.n} ×${c}</b><small>@${esc(ev.uniqueId || ev.nickname)}</small></div>`; $('pops').prepend(d); while ($('pops').children.length > 3) $('pops').lastChild.remove(); setTimeout(() => d.classList.add('out'), 2600); setTimeout(() => d.remove(), 3000); }
 let toastT; function toast(s) { const e = $('toast'); e.textContent = s; e.className = 'on'; clearTimeout(toastT); toastT = setTimeout(() => (e.className = ''), 2600); }
 function setPed(k, mesh, name) { const P = st.peds[k]; if (P.cube) P.cube.kill(); P.cube = mesh; mesh.scale.setScalar(P.s); mesh.position.y = P.h + P.s / 2 + 0.03; P.G.add(mesh); P.label(name); }
@@ -92,7 +100,7 @@ const board = { n: 3, time: 0, best: null, flash: false }; let run = false, spee
 const showBoard = () => { board.lang = S.look.lang; const b = store.best[board.n]; board.best = b ? { t: b.t, name: b.name } : null; st.drawBoard(board); st.lcd(fmt(board.time)); };
 function* solve(job, img, demo) {
   const n = job.n, tier = S.tiers.find(t => t.n === n), obj = cube.obj = LiveCube.get(n, pictureTexture(img)); st.s.add(obj); const moves = obj.scramble([0, 0, 5, 9, 12, 16, 20, 25][n]);
-  board.n = n; board.time = 0; board.flash = false; st.nameplate(demo ? '' : '@' + job.u.uniqueId, img, demo ? 0 : job.left + 1, FRAME[n]);
+  board.n = n; board.time = 0; board.flash = false; st.nameplate(demo ? '' : (job.join ? '👋 ' : '') + '@' + job.u.uniqueId, img, demo ? 0 : job.left + 1, FRAME[n]);
   // drop onto the mat
   cube.p.set(0.5, 3.6, 0.2); cube.q.copy(tilt(0.4, 0.5)); cube.s = MS; const land = V(LAND.x, MS / 2 + 0.005, LAND.z); cubeGo(land, tilt(0, 0), MS, 0.3, 0.2, 5);
   yield 0.29; if (!demo) sfx.thud(); yield 0.05;
@@ -133,15 +141,15 @@ function* solve(job, img, demo) {
 }
 let gen = null, wait = 0, idleT = 0, loading = false;
 async function nextJob() {
-  loading = true; const src = paid.length ? paid : free, it = src[0]; if (!it) { loading = false; return; }
+  loading = true; const src = paid.length ? paid : free.length ? free : joins, it = src[0]; if (!it) { loading = false; return; }
   it.left--; if (it.left <= 0) src.shift(); now = it; hud(); const im = await picture(it.u); speed = S.rules.autoSpeed ? 1 + Math.min(1, Math.max(0, total() - 6) / 30) : 1; gen = solve(it, im, false); wait = gen.next().value; loading = false;
 }
 let first = true;
 export function tick(dt) {
-  const g = dt * (demoRun && (paid.length || free.length) ? 2.6 : speed); // a real gift hurries the idle demo along
+  const g = dt * (demoRun && (paid.length || waiting()) ? 2.6 : now?.join && paid.length ? Math.max(1.8, speed) : speed); // a real gift hurries the free ones along
   if (gen) { // `yield seconds` waits, `yield 0` runs every frame and receives dt
     wait -= g; let guard = 0; while (gen && wait <= 0 && guard++ < 8) { const r = gen.next(g); if (r.done) { gen = null; now = null; hud(); if (demoRun) { demoRun = false; idleT = 0; } break; } if (r.value === 0) { wait = 0; break; } wait += r.value; }
-  } else if (!loading) { if (paid.length || free.length) nextJob(); else { idleT += dt; if (S.rules.idleDemo && idleT > (first ? 0.4 : 1.6)) { first = false; idleT = 0; speed = 1; demoRun = true; gen = solve({ n: 3, u: { uniqueId: '' }, left: 0 }, inviteImage(), true); wait = 0; } } }
+  } else if (!loading) { if (paid.length || waiting()) nextJob(); else { idleT += dt; if (S.rules.idleDemo && idleT > (first ? 0.4 : 1.6)) { first = false; idleT = 0; speed = 1; demoRun = true; gen = solve({ n: 3, u: { uniqueId: '' }, left: 0 }, inviteImage(), true); wait = 0; } } }
   st.push += ((st.pushTo || 0) - st.push) * Math.min(1, g * 12); if (run) board.time += dt; if (!LITE || !run || (lcdT += dt) > 0.05) { lcdT = 0; showBoard(); } cubeUpdate(g); if (frame.held) { frame.p.copy(cube.p); frame.q.copy(cube.q); } open.v += Math.max(-open.sp * g, Math.min(open.sp * g, open.to - open.v)); L.update(g); R.update(g); if (L.tw) L.apply(L.pose); if (R.tw) R.apply(R.pose);
   
   for (const f of flying) { f.t += dt; f.v.y -= 11 * dt; f.m.position.addScaledVector(f.v, dt); f.m.rotation.x += f.w.x * dt; f.m.rotation.y += f.w.y * dt; if (f.t > 1.8) f.m.kill(); } flying = flying.filter(f => f.t <= 1.8);
@@ -155,7 +163,7 @@ function applyLook() {
 function resize() { st.resize(innerWidth, innerHeight, S.look.scale * STEPS[step]); const h = Math.min(innerHeight, innerWidth * 16 / 9), r = document.documentElement.style; r.fontSize = h / 100 + 'px'; r.setProperty('--o', (innerHeight - h) / 2 + 'px'); }
 addEventListener('resize', resize);
 export function command(c) {
-  if (c === 'clearQueue') { paid = []; free = []; hud(); } if (c === 'burst') burst(); if (c === 'resetBest') { store.best = {}; api.saveState(store); hud(); }
+  if (c === 'clearQueue') { paid = []; free = []; joins = []; hud(); } if (c === 'burst') burst(); if (c === 'resetBest') { store.best = {}; api.saveState(store); hud(); }
   if (c === 'resetTop') { sess = {}; top = null; const P = st.peds.top; if (P.cube) { P.cube.kill(); P.cube = null; } P.label(''); }
 }
 L.go(rest, 0.001); R.go(rest, 0.001); applyLook(); api.onSettings(s => { S = merge(DEFAULTS, s); applyLook(); }); api.onLive(onLive); api.onCommand(command);

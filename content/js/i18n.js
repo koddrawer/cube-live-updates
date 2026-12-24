@@ -1,7 +1,7 @@
 // Vietnamese is the source language; keys are the exact Vietnamese texts.
 const EN = {
   // on the game screen
-  'KỶ LỤC': 'RECORD', 'KỶ LỤC MỚI!': 'NEW RECORD!', 'chưa có': 'none yet', 'Hàng chờ': 'Queue', 'miễn phí': 'free', '🎉 ĐỦ {n} KHỐI — DỌN BÀN!': '🎉 {n} CUBES — TABLE CLEARED!', 'TẶNG QUÀ': 'SEND A GIFT', 'ĐỂ LÊN KHỐI': 'GET ON THE CUBE',
+  'KỶ LỤC': 'RECORD', 'KỶ LỤC MỚI!': 'NEW RECORD!', 'chưa có': 'none yet', 'Hàng chờ': 'Queue', 'miễn phí': 'free', 'vào xem': 'join', 'Vào xem live là được một khối': 'Joining the live gives a cube', 'Vào lại sau bao nhiêu phút thì được tiếp': 'Minutes before a returning viewer gets another', 'Tối đa người mới vào chờ cùng lúc': 'Max new viewers waiting at once', '1 người vào xem': '1 viewer joins', '20 người vào xem': '20 viewers join', '🎉 ĐỦ {n} KHỐI — DỌN BÀN!': '🎉 {n} CUBES — TABLE CLEARED!', 'TẶNG QUÀ': 'SEND A GIFT', 'ĐỂ LÊN KHỐI': 'GET ON THE CUBE',
   // panel
   'Kết nối': 'Connect', 'Luật quà': 'Gifts', 'Giao diện': 'Look', 'Âm thanh': 'Sound', 'Thử': 'Test', 'Cập nhật': 'Update', '✕ Về game': '✕ Game', 'Chưa kết nối': 'Not connected',
   'Ngôn ngữ': 'Language', 'Bảng điều khiển': 'Control panel', 'Chữ trên game': 'Text in the game',

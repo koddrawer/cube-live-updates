@@ -1,15 +1,15 @@
 {
  "app": "cubelive",
- "version": "1.4.0",
- "notes": "Cập nhật nóng cho bản Android / Hot updates on Android",
+ "version": "1.5.0",
+ "notes": "Vào xem live được một khối 2×2 / Viewers get a 2×2 cube when they join",
  "repo": "koddrawer/cube-live-updates",
  "branch": "main",
  "minShell": "1.0.0",
  "minAndroid": "1.4.0",
  "files": {
   "control.html": {
-   "sha256": "17c956d5a30d31f8c53776eb36f67d1e30b1d8a8d76bb27d5cf0b37397a1b5a9",
-   "size": 9521
+   "sha256": "4353b94e012397fc2ff8b603e0f63b1fff90a50a2feee7e66982025a6c990149",
+   "size": 9992
   },
   "fonts/BarlowCondensed-ExtraBold.ttf": {
    "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260",
@@ -28,28 +28,28 @@
    "size": 2581
   },
   "js/control.js": {
-   "sha256": "e6719160c782866d8a4dd85ef1ce4420585f2ce44c0ff8f0a2f95c40690ebb4c",
-   "size": 8329
+   "sha256": "fd58cb90b2fd2c7770121d3d22a1744451889ba606f64c511dc0f25200046316",
+   "size": 8496
   },
   "js/cube.js": {
    "sha256": "5c84890ac7a7a004cfbad8e75fc726ac8474f2435c2560befdb4254bf18d06c1",
    "size": 7380
   },
   "js/defaults.js": {
-   "sha256": "5224e979680c153cccc425b767a824726b6b5f6058b8515e7d30d44610251338",
-   "size": 1631
+   "sha256": "3da02798f904e70d2448d8420831854fd6a97849cbf172941681a231b952f9a2",
+   "size": 1675
   },
   "js/game.js": {
-   "sha256": "70bea1a7343c7f1f8119e5d827124cd07c63dae58db653a12ad8178471136713",
-   "size": 20211
+   "sha256": "4d90545da5615589b9b114452eb67827e0cc2782cd9599210892e5b8cb3582e1",
+   "size": 21372
   },
   "js/hands.js": {
    "sha256": "a60f1529c7c86fe4f90476928e9ac1099bef800e4cf95a62c74745584e5268f5",
    "size": 7903
   },
   "js/i18n.js": {
-   "sha256": "aeb1bf1251771f15fc67b1abb0a081a34f5414e169ab954e8f36d2accc2dfde0",
-   "size": 6677
+   "sha256": "641f7aa59c915676e00d0654507d5c2d123dcf199361311f93c1ee0648c70bbb",
+   "size": 7048
   },
   "js/mobile.js": {
    "sha256": "9ea94804c33a92aac7688fe51f04ee45a5ca69eb8483c3169538bfea1af8be36",

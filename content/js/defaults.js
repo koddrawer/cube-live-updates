@@ -9,7 +9,7 @@ export const DEFAULTS = {
     { n: 6, on: true, gift: 'Hand Hearts', icon: '🫶', coins: 100, sec: 6 },
     { n: 7, on: true, gift: '', icon: '🎁', coins: 199, sec: 8 }
   ],
-  rules: { maxPerCombo: 20, bigFirst: true, autoSpeed: true, freeMe: true, meWords: 'me, mê, tôi', meCooldown: 60, likesPerCube: 100, idleDemo: true },
+  rules: { freeJoin: true, joinEvery: 10, joinWait: 8, maxPerCombo: 20, bigFirst: true, autoSpeed: true, freeMe: true, meWords: 'me, mê, tôi', meCooldown: 60, likesPerCube: 100, idleDemo: true },
   ui: { lang: 'vi' },
   look: { lang: 'vi', brand: 'CUBE LIVE', idleTitle: 'TẶNG QUÀ', idleSub: 'ĐỂ LÊN KHỐI', skinTint: '#ffffff', legend: true, popup: true, queue: true, shadows: true, scale: 1 },
   sound: { sfx: 0.7, music: 0.35, musicFile: '' },
