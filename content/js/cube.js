@@ -12,7 +12,7 @@ export function coverDraw(g, img, x, y, w, h) {
   g.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
 }
 export function canvasTex(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
-export function pictureTexture(img, size = LITE ? 384 : 512) { const c = document.createElement('canvas'); c.width = c.height = size; coverDraw(c.getContext('2d'), img, 0, 0, size, size); return canvasTex(c); }
+export function pictureTexture(img, size = 512) { const c = document.createElement('canvas'); c.width = c.height = size; coverDraw(c.getContext('2d'), img, 0, 0, size, size); return canvasTex(c); }
 
 const geoCache = {};
 function stickerShape(s) {

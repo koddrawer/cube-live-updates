@@ -11,7 +11,7 @@ export const DEFAULTS = {
   ],
   rules: { freeJoin: true, joinEvery: 10, joinWait: 8, maxPerCombo: 20, bigFirst: true, autoSpeed: true, freeMe: true, meWords: 'me, mê, tôi', meCooldown: 60, likesPerCube: 100, idleDemo: true },
   ui: { lang: 'vi' },
-  look: { lang: 'vi', brand: 'CUBE LIVE', idleTitle: 'TẶNG QUÀ', idleSub: 'ĐỂ LÊN KHỐI', skinTint: '#ffffff', legend: true, popup: true, queue: true, shadows: true, scale: 1 },
+  look: { lang: 'vi', brand: 'CUBE LIVE', idleTitle: 'TẶNG QUÀ', idleSub: 'ĐỂ LÊN KHỐI', skinTint: '#ffffff', legend: true, popup: true, queue: true, shadows: true, res: '1080', win: '', scale: 1 },
   sound: { sfx: 0.7, music: 0.35, musicFile: '' },
   update: { repo: 'koddrawer/cube-live-updates', branch: 'main', auto: true }
 };

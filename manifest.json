@@ -1,15 +1,15 @@
 {
  "app": "cubelive",
- "version": "1.5.0",
- "notes": "Vào xem live được một khối 2×2 / Viewers get a 2×2 cube when they join",
+ "version": "1.6.0",
+ "notes": "Độ phân giải 1080 / 1080 resolution",
  "repo": "koddrawer/cube-live-updates",
  "branch": "main",
  "minShell": "1.0.0",
  "minAndroid": "1.4.0",
  "files": {
   "control.html": {
-   "sha256": "4353b94e012397fc2ff8b603e0f63b1fff90a50a2feee7e66982025a6c990149",
-   "size": 9992
+   "sha256": "751e4f61a0e6b78ce72fa56ef3af80266ad98985a468832c34294d2f5fd922c0",
+   "size": 10572
   },
   "fonts/BarlowCondensed-ExtraBold.ttf": {
    "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260",
@@ -28,36 +28,36 @@
    "size": 2581
   },
   "js/control.js": {
-   "sha256": "fd58cb90b2fd2c7770121d3d22a1744451889ba606f64c511dc0f25200046316",
-   "size": 8496
+   "sha256": "52e2e35d7659e7b3317ffcd10338f36bfffbed3cff8a67493ab128f1843303e9",
+   "size": 8619
   },
   "js/cube.js": {
-   "sha256": "5c84890ac7a7a004cfbad8e75fc726ac8474f2435c2560befdb4254bf18d06c1",
-   "size": 7380
+   "sha256": "8189121d330a8e36c216a0d9e432f6327c57717cdb7e99a67053998fb7bd12bf",
+   "size": 7367
   },
   "js/defaults.js": {
-   "sha256": "3da02798f904e70d2448d8420831854fd6a97849cbf172941681a231b952f9a2",
-   "size": 1675
+   "sha256": "d15bbf36a5a5ccdf6b3572d08a904f29a44c05e8081e540c8c17805d661e7a7d",
+   "size": 1697
   },
   "js/game.js": {
-   "sha256": "4d90545da5615589b9b114452eb67827e0cc2782cd9599210892e5b8cb3582e1",
-   "size": 21372
+   "sha256": "77c0b8b33121af002befd147404766e921a389a01dce78d5090cfa37287b3973",
+   "size": 21636
   },
   "js/hands.js": {
    "sha256": "a60f1529c7c86fe4f90476928e9ac1099bef800e4cf95a62c74745584e5268f5",
    "size": 7903
   },
   "js/i18n.js": {
-   "sha256": "641f7aa59c915676e00d0654507d5c2d123dcf199361311f93c1ee0648c70bbb",
-   "size": 7048
+   "sha256": "7d5f42b4cce04235ff3f471b1e411bf0559601417d4e3ff21d3fb3133f282bb9",
+   "size": 7336
   },
   "js/mobile.js": {
    "sha256": "9ea94804c33a92aac7688fe51f04ee45a5ca69eb8483c3169538bfea1af8be36",
    "size": 5813
   },
   "js/scene.js": {
-   "sha256": "40a19015367a9ced90f250fee690bd46ac02ae7c23b51c3c5f07af9c581b606a",
-   "size": 16688
+   "sha256": "e7e16c7fb4030c35163e57cc34ddabf06ba53bf3ff02b8ae134fe3dad77407a0",
+   "size": 16759
   },
   "js/tiktok-worker.js": {
    "sha256": "66d8dff1f9f536f0e4e3718349e48b26336c45b35cd756f0a17e0e46e3b8a0b2",

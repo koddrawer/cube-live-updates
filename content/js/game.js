@@ -10,7 +10,7 @@ const api = window.api || { getSettings: async () => ({}), getState: async () =>
 let S = merge(DEFAULTS, await api.getSettings()); const T = (s, v) => tr(S.look.lang, s, v); const store = Object.assign({ best: {}, done: 0 }, await api.getState());
 await Promise.all([loadHand(LITE ? 'model/arms-lite.glb' : 'model/arms.glb'), ...['800 40px "Barlow X"', '800 40px "Be Vietnam Pro X"'].map(f => document.fonts.load(f, 'Aả×'))]);
 // phone: when the frame rate stays low, drop sharpness first, then shadows
-const STEPS = [1, 0.86, 0.74, 0.74, 0.6]; let step = 0;
+const STEPS = [[1080], [900], [720], [720, 1], [560, 1]]; let step = 0, lastRes = '';
 const st = new Stage($('c')), L = new Hand(false), R = new Hand(true), hands = [L, R]
 st.s.add(L, R);
 
@@ -158,9 +158,9 @@ export function tick(dt) {
 let demoRun = false, lcdT = 0;
 function applyLook() {
   for (const h of hands) h.skin.color.set(S.look.skinTint);
-  st.brand(S.look.brand); st.key.castShadow = S.look.shadows && step < 3; setAudio(S.sound); legend(); hud(); resize();
+  st.brand(S.look.brand); st.key.castShadow = S.look.shadows && !(LITE && STEPS[step][1]); setAudio(S.sound); legend(); hud(); resize();
 }
-function resize() { st.resize(innerWidth, innerHeight, S.look.scale * STEPS[step]); const h = Math.min(innerHeight, innerWidth * 16 / 9), r = document.documentElement.style; r.fontSize = h / 100 + 'px'; r.setProperty('--o', (innerHeight - h) / 2 + 'px'); }
+function resize() { if (LITE && step < 2 && S.look.res === '720') step = 2; if (LITE && S.look.res !== lastRes) { if (lastRes && S.look.res === '1080') step = 0; lastRes = S.look.res; } st.resize(innerWidth, innerHeight, S.look.scale, STEPS[step][0]); const h = Math.min(innerHeight, innerWidth * 16 / 9), r = document.documentElement.style; r.fontSize = h / 100 + 'px'; r.setProperty('--o', (innerHeight - h) / 2 + 'px'); }
 addEventListener('resize', resize);
 export function command(c) {
   if (c === 'clearQueue') { paid = []; free = []; joins = []; hud(); } if (c === 'burst') burst(); if (c === 'resetBest') { store.best = {}; api.saveState(store); hud(); }
@@ -176,7 +176,7 @@ if (!new URLSearchParams(location.search).has('step')) {
   const loop = (t) => {
     requestAnimationFrame(loop); if (LITE && t - last < 12) return;   // 90/120 Hz screens: 60 fps is enough and keeps the phone cool
     const dt = Math.min(0.05, (t - last) / 1000); last = t; try { tick(dt); } catch (e) { fail(e); } fr++;
-    if (t - ft > 2000) { const fps = Math.round(fr * 1000 / (t - ft)); api.report({ fps, step }); fr = 0; ft = t; if (warm.length) LiveCube.warm(warm.shift()); else if (LITE && document.visibilityState === 'visible') { slow = fps < 45 ? slow + 1 : 0; if (slow >= 2 && step < STEPS.length - 1) { step++; slow = 0; applyLook(); } } }
+    if (t - ft > 2000) { const fps = Math.round(fr * 1000 / (t - ft)); api.report({ fps, size: [st.r.domElement.width, st.r.domElement.height] }); fr = 0; ft = t; if (warm.length) LiveCube.warm(warm.shift()); else if (LITE && document.visibilityState === 'visible') { slow = fps < 45 ? slow + 1 : 0; if (slow >= 2 && step < STEPS.length - 1) { step++; slow = 0; applyLook(); } } }
   };
   requestAnimationFrame(loop);
 }

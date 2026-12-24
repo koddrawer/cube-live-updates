@@ -100,8 +100,8 @@ export class Stage {
   }
   confetti() { const N = LITE ? 130 : 260, m = this.conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.09, 0.14), new THREE.MeshBasicMaterial({ side: 2, toneMapped: false }), N); m.frustumCulled = false; this.cp = Array.from({ length: N }, () => ({ l: 0 })); const o = new THREE.Object3D(); o.scale.setScalar(0); o.updateMatrix(); const c = new THREE.Color(); for (let i = 0; i < N; i++) { m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set(['#ff2f7d', '#ffd24a', '#12d6b8', '#7b61ff', '#fff'][i % 5])); } this.s.add(m); this.co = o; }
   pop(pos, n = 90) { let k = 0; for (const p of this.cp) { if (p.l > 0) continue; if (k++ >= n) break; const a = Math.random() * 6.28, v = 1 + Math.random() * 3; Object.assign(p, { l: 1.6 + Math.random(), x: pos.x, y: pos.y, z: pos.z, vx: Math.cos(a) * v, vy: 2.5 + Math.random() * 4, vz: Math.sin(a) * v * 0.6, r: Math.random() * 6, w: 4 + Math.random() * 9 }); } }
-  resize(w, h, scale = 1) {
-    const a = w / h; this.r.setPixelRatio(LITE ? Math.min(devicePixelRatio, Math.min(w, h * 9 / 16) > 0 ? 720 / Math.min(w, h * 9 / 16) : 1) * scale : Math.min(2, devicePixelRatio) * scale); this.r.setSize(w, h, false); this.cam.aspect = a;
+  resize(w, h, scale = 1, px = 1080) { // px = wanted width in real pixels (phone only, never above what the screen has)
+    const a = w / h; this.r.setPixelRatio(LITE ? Math.min(devicePixelRatio, px / Math.max(1, Math.min(w, h * 9 / 16))) * scale : Math.min(2, devicePixelRatio) * scale); this.r.setSize(w, h, false); this.cam.aspect = a;
     this.cam.fov = a < 0.5625 ? 2 * Math.atan(Math.tan(23 * Math.PI / 180) * 0.5625 / a) * 180 / Math.PI : 46; this.cam.updateProjectionMatrix();   // tall phones: keep the full table width
   }
   render(dt) {
