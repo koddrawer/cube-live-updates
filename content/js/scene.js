@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { canvasTex } from './cube.js';
 import { FRAME, LITE } from './defaults.js';
+import { tr } from './i18n.js';
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };
 const live = (t) => { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.anisotropy = 1; return t; };   // canvases redrawn all the time
 const Matte = LITE ? THREE.MeshLambertMaterial : THREE.MeshStandardMaterial, matte = (o) => { if (LITE) delete o.roughness; return new Matte(o); };
@@ -74,11 +75,11 @@ export class Stage {
     const [nc, ng] = mk(1024, 176); this.npG = ng; this.npT = canvasTex(nc); const n = this.np = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 0.567), new THREE.MeshBasicMaterial({ map: this.npT, transparent: true, toneMapped: false })); n.position.set(0, -0.9, 0.1); G.add(n);
   }
   drawBoard(b) { // {n,time,best:{t,name},flash}
-    const key = JSON.stringify(b); if (key === this.bdV) return; this.bdV = key; const G = this.bdG, g = this.bgG, still = JSON.stringify([b.n, b.best, b.flash]); if (still !== this.bgV) { this.bgV = still; const col = FRAME[b.n] || '#fff'; g.fillStyle = '#05070d'; g.fillRect(0, 0, 1280, 320);
+    const key = JSON.stringify(b); if (key === this.bdV) return; this.bdV = key; const G = this.bdG, g = this.bgG, still = JSON.stringify([b.n, b.best, b.flash, b.lang]); if (still !== this.bgV) { this.bgV = still; const col = FRAME[b.n] || '#fff'; g.fillStyle = '#05070d'; g.fillRect(0, 0, 1280, 320);
     g.fillStyle = 'rgba(255,255,255,.025)'; for (let y = 0; y < 320; y += 8) g.fillRect(0, y, 1280, 3); g.strokeStyle = col; g.shadowColor = col; g.shadowBlur = 18; g.lineWidth = 6; g.strokeRect(10, 10, 1260, 300);
     g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillStyle = col; g.font = '800 128px "Barlow X"'; g.fillText(`${b.n}×${b.n}`, 52, 140); g.shadowBlur = 0;
-    g.font = '800 46px "Barlow X"'; g.fillStyle = b.flash ? '#fff' : '#ffc046'; g.fillText(b.flash ? 'KỶ LỤC MỚI!' : 'KỶ LỤC', 54, 206); 
-    if (b.best) { g.fillStyle = '#ffc046'; g.font = '800 58px "Barlow X"'; if (!b.flash) g.fillText(fmt(b.best.t), 204, 208); g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '800 40px "Barlow X"'; g.fillText('@' + clip(g, b.best.name, 330), 54, 264); } else { g.fillStyle = 'rgba(255,255,255,.4)'; g.font = '800 40px "Barlow X"'; g.fillText('chưa có', 54, 264); }
+    g.font = '800 46px "Barlow X"'; g.fillStyle = b.flash ? '#fff' : '#ffc046'; const rec = tr(b.lang, b.flash ? 'KỶ LỤC MỚI!' : 'KỶ LỤC'); g.fillText(rec, 54, 206); const rx = 54 + g.measureText(rec).width + 22; 
+    if (b.best) { g.fillStyle = '#ffc046'; g.font = '800 58px "Barlow X"'; if (!b.flash) g.fillText(fmt(b.best.t), rx, 208); g.fillStyle = 'rgba(255,255,255,.75)'; g.font = '800 40px "Barlow X"'; g.fillText('@' + clip(g, b.best.name, 330), 54, 264); } else { g.fillStyle = 'rgba(255,255,255,.4)'; g.font = '800 40px "Barlow X"'; g.fillText(tr(b.lang, 'chưa có'), 54, 264); }
     digits(g, '88.88', 508, 66, 116, 190, 31, 54, null, 'rgba(255,255,255,.045)', 0); }
     G.drawImage(this.bgC, 0, 0, 1280, 320); digits(G, fmt(b.time).padStart(5, ' '), 508, 66, 116, 190, 31, 54, b.flash ? '#ffe27a' : '#ffffff', null, 26); this.bdT.needsUpdate = true;
   }

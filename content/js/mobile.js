@@ -4,7 +4,7 @@
   if (window !== parent && parent.api) { window.api = parent.api; document.documentElement.classList.add('phone'); return; }
   const A = window.Android; if (!A) return; document.documentElement.classList.add('phone');
   const gl = document.createElement('canvas').getContext('webgl2'), im = HTMLScriptElement.supports && HTMLScriptElement.supports('importmap');
-  if (!gl || !im) { addEventListener('DOMContentLoaded', () => { document.body.innerHTML = '<p style="padding:30vh 24px;font:18px/1.5 sans-serif;color:#fff;text-align:center">Máy cần cập nhật "Android System WebView" (và Chrome) trong CH Play, rồi mở lại app.</p>'; }); }
+  if (!gl || !im) { addEventListener('DOMContentLoaded', () => { document.body.innerHTML = '<p style="padding:30vh 24px;font:18px/1.5 sans-serif;color:#fff;text-align:center">Máy cần cập nhật "Android System WebView" (và Chrome) trong CH Play, rồi mở lại app.<br><br>Please update "Android System WebView" and Chrome in the Play Store, then reopen the app.</p>'; }); }
   if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext();
   const get = (k) => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, put = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   const L = {}, on = (n) => (f) => (L[n] = L[n] || []).push(f), fire = (n, d) => (L[n] || []).forEach(f => { try { f(d); } catch (e) { console.error(e); } });
@@ -34,6 +34,7 @@
     const show = (ms) => { g.classList.add('on'); clearTimeout(t); t = setTimeout(() => g.classList.remove('on'), ms); }; document.getElementById('c').addEventListener('click', () => show(3000)); show(6000);
     const panel = (o) => { if (o && !f) { f = document.createElement('iframe'); f.id = 'panel'; f.src = 'control.html'; document.body.append(f); } if (f) f.classList.toggle('on', o); }; window.__panel = panel;
     g.addEventListener('click', () => { g.classList.remove('on'); panel(true); });
+    window.__exit = () => (settings.ui?.lang === 'en' ? 'Exit Cube Live?|Exit|Stay' : 'Thoát Cube Live?|Thoát|Ở lại');
     window.__back = () => { if (f && f.classList.contains('on')) { panel(false); return true; } return false; };
   });
 })();

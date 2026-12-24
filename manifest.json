@@ -1,14 +1,14 @@
 {
  "app": "cubelive",
- "version": "1.2.0",
- "notes": "Tối ưu đồ họa, khối 7×7 nhẹ hơn nhiều",
+ "version": "1.3.0",
+ "notes": "Thêm giao diện tiếng Anh / English interface",
  "repo": "koddrawer/cube-live-updates",
  "branch": "main",
  "minShell": "1.0.0",
  "files": {
   "control.html": {
-   "sha256": "e477d56a50ebe1c69549d20e00c60ef372fbb7b4b60755e8e7874e11c9d8fbcf",
-   "size": 8808
+   "sha256": "e9271c8510303f48ca017e3026b0528795c96ee39402f014d22a793c8e67d395",
+   "size": 9556
   },
   "fonts/BarlowCondensed-ExtraBold.ttf": {
    "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260",
@@ -27,32 +27,36 @@
    "size": 2581
   },
   "js/control.js": {
-   "sha256": "1c33e6c3f93907996d49f1365e4e28c315ae30652253c91975ec8a4b16420683",
-   "size": 6700
+   "sha256": "071c848e720689282183222c7fd2faafee79ac83767e9687e78e871fef0c663f",
+   "size": 8109
   },
   "js/cube.js": {
    "sha256": "5c84890ac7a7a004cfbad8e75fc726ac8474f2435c2560befdb4254bf18d06c1",
    "size": 7380
   },
   "js/defaults.js": {
-   "sha256": "dca35f82c16c059cd3e89cb84200f656618753ba4b509c1055c2faaa9dd0c2df",
-   "size": 1570
+   "sha256": "ba5c3ddbb90074af28ff08554becf554035fd6391606fe5f42008e852609a661",
+   "size": 1604
   },
   "js/game.js": {
-   "sha256": "f138861cce1e3a40791b01cf96a7ec881b11cc72837e91ed333e83b459dccf3c",
-   "size": 20085
+   "sha256": "70bea1a7343c7f1f8119e5d827124cd07c63dae58db653a12ad8178471136713",
+   "size": 20211
   },
   "js/hands.js": {
    "sha256": "a60f1529c7c86fe4f90476928e9ac1099bef800e4cf95a62c74745584e5268f5",
    "size": 7903
   },
+  "js/i18n.js": {
+   "sha256": "cde8b1c4800c94706856ba6661b6f3c89caeb5818d71eec1f6b7823135943ce4",
+   "size": 6372
+  },
   "js/mobile.js": {
-   "sha256": "0dcd4d40ac3e7ccdae23b1c72166d0fedcd8e7989a35ace3681345c40e16f9c2",
-   "size": 4900
+   "sha256": "e1a7ea1667f56979cd913eb60c60f288568d9a30e9af854ef4d15e68915914f0",
+   "size": 5122
   },
   "js/scene.js": {
-   "sha256": "932dbeba5aa37c465cb7282b075b5c86910b12c2616489d74700a115db2c0d4d",
-   "size": 16561
+   "sha256": "40a19015367a9ced90f250fee690bd46ac02ae7c23b51c3c5f07af9c581b606a",
+   "size": 16688
   },
   "js/tiktok-worker.js": {
    "sha256": "66d8dff1f9f536f0e4e3718349e48b26336c45b35cd756f0a17e0e46e3b8a0b2",

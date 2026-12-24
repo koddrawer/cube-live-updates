@@ -3,10 +3,11 @@ import { DEFAULTS, FRAME, LITE, merge } from './defaults.js';
 import { LiveCube, trophy, pictureTexture, coverDraw } from './cube.js';
 import { Hand, loadHand, POSES, poseFrom, clonePose } from './hands.js';
 import { Stage, LAND, PADX, PADZ, fmt } from './scene.js';
+import { tr } from './i18n.js';
 import { sfx, setAudio } from './audio.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), Q = THREE.Quaternion, $ = (i) => document.getElementById(i);
 const api = window.api || { getSettings: async () => ({}), getState: async () => ({}), saveState() {}, onSettings() {}, onLive() {}, onCommand() {}, report() {}, image: async (u) => u };
-let S = merge(DEFAULTS, await api.getSettings()); const store = Object.assign({ best: {}, done: 0 }, await api.getState());
+let S = merge(DEFAULTS, await api.getSettings()); const T = (s, v) => tr(S.look.lang, s, v); const store = Object.assign({ best: {}, done: 0 }, await api.getState());
 await Promise.all([loadHand(LITE ? 'model/arms-lite.glb' : 'model/arms.glb'), ...['800 40px "Barlow X"', '800 40px "Be Vietnam Pro X"'].map(f => document.fonts.load(f, 'Aả×'))]);
 // phone: when the frame rate stays low, drop sharpness first, then shadows
 const STEPS = [1, 0.86, 0.74, 0.74, 0.6]; let step = 0;
@@ -48,7 +49,7 @@ function cubeUpdate(dt) {
 const PS = 0.47, slots = []; [[5, 2], [4, 2], [3, 2], [2, 2]].forEach(([w, d], y) => { for (let z = 0; z < d; z++) for (let x = 0; x < w; x++) slots.push(V((x - (w - 1) / 2) * (PS + 0.03), PS / 2 + y * PS, -1.2 + z * (PS + 0.03))); });
 let pile = [], flying = [];
 function addPile(mesh) { pile.push(mesh); if (pile.length >= slots.length) { burst(); } }
-function burst() { const n = pile.length; for (const m of pile) flying.push({ m, v: V((Math.random() - 0.5) * 7, 4 + Math.random() * 5, 1 + Math.random() * 4), w: V(Math.random() * 9 - 4, Math.random() * 9 - 4, Math.random() * 9 - 4), t: 0 }); pile = []; if (n) { sfx.burst(); st.pop(V(0, 1.6, -0.6), 220); toast(`🎉 ĐỦ ${n} KHỐI — DỌN BÀN!`); } }
+function burst() { const n = pile.length; for (const m of pile) flying.push({ m, v: V((Math.random() - 0.5) * 7, 4 + Math.random() * 5, 1 + Math.random() * 4), w: V(Math.random() * 9 - 4, Math.random() * 9 - 4, Math.random() * 9 - 4), t: 0 }); pile = []; if (n) { sfx.burst(); st.pop(V(0, 1.6, -0.6), 220); toast(T('🎉 ĐỦ {n} KHỐI — DỌN BÀN!', { n })); } }
 
 // ---------- queue ----------
 let paid = [], free = [], now = null, sess = {}, top = null; const cool = new Map(), likes = new Map(), icons = {}, images = new Map();
@@ -80,7 +81,7 @@ const total = () => paid.reduce((s, x) => s + x.left, 0);
 
 // ---------- HUD ----------
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-function hud() { const n = total(); $('queue').hidden = !S.look.queue || !(n || free.length); $('queue').innerHTML = `Hàng chờ <b>${n}</b>${free.length ? ` <i>+${free.length} miễn phí</i>` : ''}`; api.report({ queue: n, free: free.length, pile: pile.length, now: now ? `${now.n}×${now.n} @${now.u.uniqueId}` : 'chờ', best: store.best, done: store.done }); }
+function hud() { const n = total(); $('queue').hidden = !S.look.queue || !(n || free.length); $('queue').innerHTML = `${T('Hàng chờ')} <b>${n}</b>${free.length ? ` <i>+${free.length} ${T('miễn phí')}</i>` : ''}`; api.report({ queue: n, free: free.length, pile: pile.length, now: now ? `${now.n}×${now.n} @${now.u.uniqueId}` : 'chờ', best: store.best, done: store.done }); }
 function legend() { $('legend').hidden = !S.look.legend; $('legend').innerHTML = S.tiers.filter(t => t.on && (t.coins > 0 || S.rules.freeMe)).map(t => `<div style="--c:${FRAME[t.n]}">${typeof icons[t.n] === 'string' ? `<img src="${icons[t.n]}">` : `<span>${esc(t.icon)}</span>`}<b>${t.n}×${t.n}</b>${t.coins ? '' : '<em>“me”</em>'}</div>`).join(''); }
 function popup(ev, t, c) { if (!S.look.popup) return; const d = document.createElement('div'); d.className = 'pop'; d.style.setProperty('--c', FRAME[t.n]); d.innerHTML = `<span>${typeof icons[t.n] === 'string' ? `<img src="${icons[t.n]}">` : esc(t.icon)}</span><div><b>${t.n}×${t.n} ×${c}</b><small>@${esc(ev.uniqueId || ev.nickname)}</small></div>`; $('pops').prepend(d); while ($('pops').children.length > 3) $('pops').lastChild.remove(); setTimeout(() => d.classList.add('out'), 2600); setTimeout(() => d.remove(), 3000); }
 let toastT; function toast(s) { const e = $('toast'); e.textContent = s; e.className = 'on'; clearTimeout(toastT); toastT = setTimeout(() => (e.className = ''), 2600); }
@@ -88,7 +89,7 @@ function setPed(k, mesh, name) { const P = st.peds[k]; if (P.cube) P.cube.kill()
 
 // ---------- one solve ----------
 const board = { n: 3, time: 0, best: null, flash: false }; let run = false, speed = 1;
-const showBoard = () => { const b = store.best[board.n]; board.best = b ? { t: b.t, name: b.name } : null; st.drawBoard(board); st.lcd(fmt(board.time)); };
+const showBoard = () => { board.lang = S.look.lang; const b = store.best[board.n]; board.best = b ? { t: b.t, name: b.name } : null; st.drawBoard(board); st.lcd(fmt(board.time)); };
 function* solve(job, img, demo) {
   const n = job.n, tier = S.tiers.find(t => t.n === n), obj = cube.obj = LiveCube.get(n, pictureTexture(img)); st.s.add(obj); const moves = obj.scramble([0, 0, 5, 9, 12, 16, 20, 25][n]);
   board.n = n; board.time = 0; board.flash = false; st.nameplate(demo ? '' : '@' + job.u.uniqueId, img, demo ? 0 : job.left + 1, FRAME[n]);
